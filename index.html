@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Geometry Dash</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+#game{
+    width:800px;
+    height:300px;
+    background:#222;
+    margin:50px auto;
+    position:relative;
+    border:4px solid white;
+}
+
+#player{
+    width:40px;
+    height:40px;
+    background:cyan;
+    position:absolute;
+    bottom:0;
+    left:50px;
+}
+
+.obstacle{
+    width:30px;
+    height:40px;
+    background:red;
+    position:absolute;
+    bottom:0;
+    right:-40px;
+    animation:move 2s linear infinite;
+}
+
+@keyframes move{
+    from{ right:-40px;}
+    to{ right:820px;}
+}
+
+.jump{
+    animation:jump 0.5s;
+}
+
+@keyframes jump{
+    0%{bottom:0;}
+    50%{bottom:120px;}
+    100%{bottom:0;}
+}
+
+#score{
+    color:white;
+    text-align:center;
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="score">Score: 0</div>
+
+<div id="game">
+    <div id="player"></div>
+    <div class="obstacle"></div>
+</div>
+
+<script>
+
+let player = document.getElementById("player");
+let obstacle = document.querySelector(".obstacle");
+let score = 0;
+
+document.addEventListener("keydown", function(e){
+
+    if(e.code === "Space"){
+        if(!player.classList.contains("jump")){
+            player.classList.add("jump");
+
+            setTimeout(function(){
+                player.classList.remove("jump");
+            },500);
+        }
+    }
+
+});
+
+setInterval(function(){
+
+    let playerBottom =
+        parseInt(window.getComputedStyle(player).getPropertyValue("bottom"));
+
+    let obstacleLeft =
+        parseInt(window.getComputedStyle(obstacle).getPropertyValue("right"));
+
+    if(obstacleLeft > 710 && obstacleLeft < 750 && playerBottom < 40){
+        alert("Game Over! Score: " + score);
+        location.reload();
+    }
+
+},10);
+
+setInterval(function(){
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+},1000);
+
+</script>
+
+</body>
+</html>
